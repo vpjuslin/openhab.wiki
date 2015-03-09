@@ -105,6 +105,7 @@ Community
   * [[Pioneer-AVR-Binding]]
   * [[Plugwise Binding|Plugwise-Binding]]
   * [[PLCBus Binding|PLC-Bus-Binding]]
+  * [[Primare Binding|Primare-Binding]]
   * [[Pulseaudio Binding|Pulseaudio-Binding]]
   * [[RFXCOM Binding|RFXCOM-Binding]]
   * [[Samsung AC Binding|Samsung-AC-binding]]
