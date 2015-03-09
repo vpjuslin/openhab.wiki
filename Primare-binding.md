@@ -2,22 +2,17 @@ _**Note:** This is documentation for an upcoming pull request. For work in progr
 
 ## Introduction
 
-[Primare AB](http://www.primare.se) is a Swedish manufacturer of hi-fi and audio and video products such as amplifiers, disc players and tuners. Older Primare devices, are equipped with a RS-232 serial\
- control interface. Communication is asynchronous, an external control device connected to the serial interface has no way of differentiating between status messages triggered by external RS-232 comman\
-ds or, say, manual operation using the front panel controls.
+[Primare AB](http://www.primare.se) is a Swedish manufacturer of hi-fi and audio and video products such as amplifiers, disc players and tuners. Older Primare devices, are equipped with a RS-232 serial control interface. Communication is asynchronous, an external control device connected to the serial interface has no way of differentiating between status messages triggered by external RS-232 commands or, say, manual operation using the front panel controls.
 
-Currently this binding supports Primare models SP31, SP31.7, SPA20 and SPA21, which, according to Primare documentation, share the same serial control interface. It has been tested with a SPA20 with so\
-ftware v.1.50 Nov 2 2003.
+Currently this binding supports Primare models SP31, SP31.7, SPA20 and SPA21, which, according to Primare documentation, share the same serial control interface. It has been tested with a SPA20 with software v.1.50 Nov 2 2003.
 
-This binding can be used either using a serial port on the OpenHAB controller or a simple IP-to-serial gateway such as an RPi running socat on Raspbian (null modem cable, 4800 bit/s, bits:8, stopbits:1\
-, parity:N).
+This binding can be used either using a serial port on the OpenHAB controller or a simple IP-to-serial gateway such as an RPi running socat on Raspbian (null modem cable, 4800 bit/s, bits:8, stopbits:1, parity:N).
 
 For installation of the binding, please see the Wiki page [Bindings](Bindings).
 
 ## Binding Configuration
 
-In order to use the binding, you must specify the primare model (SP31, SP31.7, SPA20 or SPA21), serial port (such as /dev/ttyS0) or hostname / IP address + port combination. A pseudo-tty can be used in\
-stead of a real serial port.
+In order to use the binding, you must specify the primare model (SP31, SP31.7, SPA20 or SPA21), serial port (such as /dev/ttyS0) or hostname / IP address + port combination. A pseudo-tty can be used instead of a real serial port.
 
 
     ################################# Primare Binding ######################################
@@ -53,8 +48,7 @@ Example: Livingroom SPA20 connected to serial gw at 10.21.0.10
 
 ## Item Binding Configuration
 
-In order to bind an item to the device, you need to provide configuration settings. The easiest way to do so is to add some binding information in your item file (in the folder configurations/items`). \
-The syntax of the binding configuration strings accepted is the following:
+In order to bind an item to the device, you need to provide configuration settings. The easiest way to do so is to add some binding information in your item file (in the folder configurations/items`). The syntax of the binding configuration strings accepted is the following:
 
     primare="<openHAB-command>:<device-id>:<device-command>[,<openHAB-command>:<device-id>:<device-command>][,...]"
 
@@ -68,7 +62,6 @@ The **device-command** corresponds to the Primare device message (POWER_QUERY, V
 
 
 ### List of predefined Primare SP31/SP31.7/SPA20/SPA21 commands
-
 
 - _Operate/Standby_
   - POWER_QUERY
@@ -177,8 +170,7 @@ The **device-command** corresponds to the Primare device message (POWER_QUERY, V
 
 ## Known Issues
 
-In some cases, such as Power on or input status change, the Primare device does not automatically send status messages for all affected system variables, but they need to be queried separately. Currently this is must be handled b\
-y rules (see below).
+In some cases, such as Power on or input status change, the Primare device does not automatically send status messages for all affected system variables, but they need to be queried separately. Currently this is must be handled by rules (see below).
 
 Serial port might not be visible to the binding. A workaround is to add <code>-Dgnu.io.rxtx.SerialPorts=_serialport_</code> java option to OpenHAB startup script.
 
