@@ -52,7 +52,7 @@ In order to bind an item to the device, you need to provide configuration settin
 
     primare="<openHAB-command>:<device-id>:<device-command>[,<openHAB-command>:<device-id>:<device-command>][,...]"
 
-where parts in brackets [] signify an optional information.
+where parts in brackets [] signify optional information.
 
 The **openHAB-command** is a OpenHAB command (INIT, ON, OFF, *, etc.)
 
